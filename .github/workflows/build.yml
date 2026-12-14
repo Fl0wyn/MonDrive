@@ -15,7 +15,7 @@ jobs:
     # Windows : build.ps1 contrôle la syntaxe et l'encodage des scripts sous Windows PowerShell 5.1.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v5

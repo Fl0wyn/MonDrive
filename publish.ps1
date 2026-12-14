@@ -48,13 +48,19 @@ $notes.Add('')
 $notes.Add("SHA-256 de $AppName.zip : ``$actual``")
 [IO.File]::WriteAllText($notesFile, ($notes -join "`n"), (New-Object Text.UTF8Encoding $false))
 
-Write-Host "Release $tag sur $Repository" -ForegroundColor Cyan
+# Le tag est créé sur le commit courant, qui doit être poussé et sans modification locale.
+# Sans --target, gh créerait le tag sur la branche par défaut (master), qui peut encore être l'ancienne version.
+if (git -C $root status --porcelain) { throw 'Modifications locales non commitées : commiter avant de publier.' }
+$commit = (git -C $root rev-parse HEAD).Trim()
+if (-not (git -C $root branch -r --contains $commit)) { throw "Le commit $commit n'est pas poussé sur GitHub." }
+
+Write-Host "Release $tag sur $Repository (commit $($commit.Substring(0, 7)))" -ForegroundColor Cyan
 Write-Host "SHA-256 : $actual"
 $answer = Read-Host 'Publier cette release ? (o/N)'
 if ($answer -notmatch '^[oOyY]') { Write-Host 'Annulé.'; return }
 
-$arguments = @('release', 'create', $tag, '--repo', $Repository, '--title', "$AppName $tag", '--notes-file', $notesFile,
-    $zip, $sum, $installer)
+$arguments = @('release', 'create', $tag, '--repo', $Repository, '--target', $commit, '--title', "$AppName $tag",
+    '--notes-file', $notesFile, $zip, $sum, $installer)
 if ($Draft) { $arguments += '--draft' }
 & gh @arguments
 if ($LASTEXITCODE -ne 0) { throw 'gh release create a échoué.' }

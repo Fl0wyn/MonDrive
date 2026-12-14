@@ -1,52 +1,33 @@
 {
   "name": "mondrive",
-  "version": "",
-  "description": "Afficher les lecteurs locaux d'une liste de serveur Windows",
+  "version": "2.0.0",
+  "private": true,
+  "description": "État des disques d'une liste de serveurs Windows et Linux (interface du rapport HTML autonome)",
   "author": "Fl0wyn",
-  "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
-  },
-  "dependencies": {
-    "@tabler/core": "^1.0.0-beta9",
-    "axios": "^0.28.0",
-    "core-js": "^3.6.5",
-    "luxon": "^2.5.2",
-    "vue": "^2.6.11",
-    "vue-html2pdf": "^1.8.0"
-  },
-  "devDependencies": {
-    "@vue/cli-plugin-babel": "~4.5.0",
-    "@vue/cli-plugin-eslint": "~4.5.0",
-    "@vue/cli-service": "~5.0.8",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^6.7.2",
-    "eslint-plugin-vue": "^6.2.2",
-    "vue-cli-plugin-axios": "~0.0.4",
-    "vue-template-compiler": "^2.6.11"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {}
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ],
+  "license": "GPL-3.0-only",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/Fl0wyn/MonDrive.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vue-tsc --noEmit && vite build && node tools/inline-csp.mjs",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@vitejs/plugin-vue": "6.1.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.3",
+    "vite-plugin-singlefile": "2.3.4",
+    "vue-tsc": "3.4.1"
   }
 }

@@ -1,0 +1,72 @@
+{
+  "schema": 2,
+  "app": { "name": "MonDrive", "version": "2.0.0", "repository": "https://github.com/Fl0wyn/MonDrive" },
+  "generatedAt": "2026-12-14T09:30:00+01:00",
+  "computer": "SRV-ADMIN",
+  "account": "EXEMPLE\\admin",
+  "configPath": "C:\\ProgramData\\MonDrive\\ListMonDrive.txt",
+  "thresholds": { "warning": 0.8, "critical": 0.9 },
+  "durationMs": 8240,
+  "warnings": [
+    "Exemple d'avertissement contenant </script><b>du HTML</b> & des \"guillemets\" : il doit s'afficher tel quel."
+  ],
+  "configErrors": [
+    { "line": 7, "message": "SRV-LINUX-2 : élément supplémentaire ignoré (mot de passe ?). MonDrive utilise uniquement une clé SSH : retirez-le du fichier et changez ce mot de passe." },
+    { "line": 9, "message": "Utilisateur ou nom de serveur invalide : ligne ignorée." }
+  ],
+  "update": { "current": "2.0.0", "latest": "2.1.0", "available": true, "url": "https://github.com/Fl0wyn/MonDrive/releases/tag/v2.1.0" },
+  "servers": [
+    {
+      "name": "SRV-FICHIERS", "host": "SRV-FICHIERS", "os": "windows", "user": null, "port": null,
+      "status": "ok", "message": null, "osCaption": "Windows Server 2022 Standard", "protocol": "WinRM", "durationMs": 912,
+      "volumes": [
+        { "name": "C:", "label": "Système", "fileSystem": "NTFS", "sizeBytes": 128849018880, "freeBytes": 51539607552, "usedBytes": 77309411328 },
+        { "name": "D:", "label": "Données", "fileSystem": "NTFS", "sizeBytes": 2199023255552, "freeBytes": 131941395333, "usedBytes": 2067081860219 },
+        { "name": "E:", "label": "Archives", "fileSystem": "ReFS", "sizeBytes": 4398046511104, "freeBytes": 703687441776, "usedBytes": 3694359069328 }
+      ]
+    },
+    {
+      "name": "SRV-SQL", "host": "srv-sql.exemple.local", "os": "windows", "user": null, "port": null,
+      "status": "ok", "message": null, "osCaption": "Windows Server 2019 Datacenter", "protocol": "DCOM", "durationMs": 2310,
+      "volumes": [
+        { "name": "C:", "label": "", "fileSystem": "NTFS", "sizeBytes": 107374182400, "freeBytes": 42949672960, "usedBytes": 64424509440 },
+        { "name": "L:", "label": "Journaux", "fileSystem": "NTFS", "sizeBytes": 214748364800, "freeBytes": 32212254720, "usedBytes": 182536110080 }
+      ]
+    },
+    {
+      "name": "SRV-RDS", "host": "SRV-RDS", "os": "windows", "user": null, "port": null,
+      "status": "error", "message": "WinRM : Accès refusé. | DCOM : Accès refusé.", "osCaption": null, "protocol": null, "durationMs": 1543,
+      "volumes": []
+    },
+    {
+      "name": "SRV-ANCIEN", "host": "SRV-ANCIEN", "os": "windows", "user": null, "port": null,
+      "status": "unreachable", "message": "Aucune réponse (ping, ports 5985, 135).", "osCaption": null, "protocol": null, "durationMs": 5104,
+      "volumes": []
+    },
+    {
+      "name": "srv-web", "host": "srv-web", "os": "linux", "user": "mondrive", "port": 22,
+      "status": "ok", "message": null, "osCaption": null, "protocol": "SSH", "durationMs": 640,
+      "volumes": [
+        { "name": "/", "label": "/dev/sda1", "fileSystem": null, "sizeBytes": 21003583488, "freeBytes": 1238818816, "usedBytes": 19764764672 },
+        { "name": "/srv/data", "label": "/dev/mapper/vg-data", "fileSystem": null, "sizeBytes": 107374182400, "freeBytes": 53687091200, "usedBytes": 53687091200 }
+      ]
+    },
+    {
+      "name": "192.168.1.20", "host": "192.168.1.20", "os": "linux", "user": "mondrive", "port": 2222,
+      "status": "error", "message": "Clé d'hôte inconnue ou modifiée : vérifiez l'empreinte du serveur lors d'une première connexion manuelle (voir README).", "osCaption": null, "protocol": null, "durationMs": 380,
+      "volumes": []
+    },
+    {
+      "name": "SRV-LINUX-2", "host": "SRV-LINUX-2", "os": "linux", "user": "root", "port": 22,
+      "status": "error", "message": "Authentification refusée : la clé publique MonDrive n'est pas autorisée pour root.", "osCaption": null, "protocol": null, "durationMs": 702,
+      "volumes": []
+    },
+    {
+      "name": "SRV-AD", "host": "SRV-AD", "os": "windows", "user": null, "port": null,
+      "status": "ok", "message": null, "osCaption": "Windows Server 2016 Standard", "protocol": "WinRM", "durationMs": 604,
+      "volumes": [
+        { "name": "C:", "label": "", "fileSystem": "NTFS", "sizeBytes": 85899345920, "freeBytes": 30064771072, "usedBytes": 55834574848 }
+      ]
+    }
+  ]
+}

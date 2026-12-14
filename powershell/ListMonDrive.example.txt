@@ -1,0 +1,14 @@
+﻿# MonDrive : liste des serveurs surveillés (un serveur par ligne, « # » pour un commentaire).
+#
+# Serveur Windows : nom, nom complet ou adresse IP.
+# Interrogé via WinRM (port 5985), puis DCOM à défaut, avec le compte qui lance MonDrive.
+#
+#   SRV-FICHIERS
+#   srv-sql.domaine.local
+#
+# Serveur Linux : utilisateur@serveur [port]
+# Connexion SSH par clé uniquement (aucun mot de passe dans ce fichier) : voir le README.
+#
+#   mondrive@srv-web
+#   mondrive@192.168.1.20 2222
+
